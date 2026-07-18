@@ -1,0 +1,6 @@
+node_modules/
+*.log
+*.log.err
+.err.log
+.weibo-cookies.json
+.DS_Store
