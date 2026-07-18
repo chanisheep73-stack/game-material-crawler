@@ -1,0 +1,24 @@
+# Render 部署配置 (Blueprint 模式)
+# 部署命令: 把 crawler-service 子目录单独 push 到 GitHub 仓库, Render 自动识别此文件
+# 访问 https://render.com/deploys 选 "New Blueprint Instance"
+
+services:
+  - type: web
+    name: game-material-crawler
+    runtime: docker
+    # Docker 镜像在本目录, Render 自动 build
+    dockerfilePath: ./Dockerfile
+    # 重要: Render 免费层会空闲后休眠, 这是预期行为
+    plan: free
+    region: singapore        # 离中国大陆较近
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      # 内存优化: Chromium 在 512MB 容器里跑, 加这个 flag 减少内存占用
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=460
+      - key: PLAYWRIGHT_BROWSERS_PATH
+        value: /ms-playwright
